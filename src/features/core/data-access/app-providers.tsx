@@ -10,7 +10,8 @@ import { ClusterProvider, useAppCluster } from '@/features/cluster/data-access/c
 import { createClusterProps } from '@/features/cluster/data-access/create-cluster-props'
 import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
 
-const identity: AppIdentity = { name: 'PocketScout', uri: 'pocketscout://pocketscout' }
+// The uri's domain hosts /.well-known/assetlinks.json for this package, so wallets can verify the app.
+const identity: AppIdentity = { icon: 'icon.png', name: 'PocketScout', uri: 'https://pocketscout-proxy.vercel.app' }
 const queryClient = new QueryClient()
 const clusterConfig = createClusterProps()
 

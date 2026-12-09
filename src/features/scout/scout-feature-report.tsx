@@ -217,12 +217,23 @@ function ReportActions({ r }: { r: TokenReport }) {
     try {
       const account = wallet.account ?? (await wallet.connect())
       const memo = `PocketScout v1 | mint ${r.address} | ${r.verdict.level} risk | score ${r.verdict.score}/100 | ${r.generatedAt}`
-      const signature = await executeWalletSignAndSendTransaction({
-        account,
-        client,
-        getTransactionSigner: wallet.getTransactionSigner,
-        text: memo,
-      })
+      const send = () =>
+        executeWalletSignAndSendTransaction({
+          account,
+          client,
+          getTransactionSigner: wallet.getTransactionSigner,
+          text: memo,
+        })
+      let signature: string
+      try {
+        signature = await send()
+      } catch (e) {
+        // Some wallets (e.g. Phantom) silently decline re-authorizing a saved session and cancel it.
+        // Drop the saved token so the retry asks for a fresh authorization instead.
+        if (!formatError(e).includes('CancellationException')) throw e
+        await wallet.store.persist(null)
+        signature = await send()
+      }
       setStatus({
         ok: true,
         text: `Scan verdict saved on Solana ${cluster.label}.`,

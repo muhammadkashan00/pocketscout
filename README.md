@@ -10,9 +10,9 @@ Most people buy a Solana token straight from a link or a QR code someone shared 
 - **sign and save the verdict onchain** through Mobile Wallet Adapter, which writes a timestamped Memo transaction anyone can verify;
 - jump to Jupiter to swap, or share the report.
 
-| Scan | Report | Watchlist | Act on it |
-| --- | --- | --- | --- |
-| ![scan](docs/screenshots/scan.png) | ![report](docs/screenshots/report.png) | ![watchlist](docs/screenshots/watchlist.png) | ![actions](docs/screenshots/report2.png) |
+| Scan | Report | Watchlist | Act on it | Saved onchain |
+| --- | --- | --- | --- | --- |
+| ![scan](docs/screenshots/scan.png) | ![report](docs/screenshots/report.png) | ![watchlist](docs/screenshots/watchlist.png) | ![actions](docs/screenshots/report2.png) | ![onchain](docs/screenshots/onchain.png) |
 
 ## Why it only makes sense on a phone
 
@@ -38,6 +38,8 @@ The risk engine is in [`proxy/lib/report.js`](proxy/lib/report.js). It is determ
 
 - **Mobile Wallet Adapter** connect and sign flow, using the official `solana-mobile` *expo-kit-wallet* template with `@solana/kit` and `@wallet-ui/react-native-kit`.
 - **Onchain verdicts:** "Sign & save verdict onchain" builds a Memo Program transaction, for example `PocketScout v1 | mint <address> | caution risk | score 57/100 | <timestamp>`. The connected wallet signs and sends it, and the app links to the transaction in the explorer. It works on devnet (the default) and mainnet.
+- **Verified app identity:** the MWA identity URI (`https://pocketscout-proxy.vercel.app`) serves `/.well-known/assetlinks.json` for this package and signing certificate, and the app declares a matching auto-verified App Link. If a wallet declines to re-authorize a saved session, the app drops the stale token and asks for a fresh authorization, so the sign flow still completes.
+- **Tested end to end** on an Android 11 phone with Phantom (Testnet mode, devnet). Example verdict transaction: memo `PocketScout v1 | mint DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 | low risk | score 92/100 | 2026-12-09T08:26:54.854Z`.
 - **Solana onchain data:** every report is about a Solana SPL token mint, read from CoinGecko's Solana onchain data.
 - **Seeker features:** `.skr` domain lookup and Seeker Genesis Token verification.
 
@@ -62,7 +64,7 @@ npm install
 npm run android             # development build on a device or emulator
 ```
 
-To build a release APK: `npx expo prebuild -p android`, then `cd android && ./gradlew assembleRelease`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+Prebuilt APK: see [Releases](https://github.com/muhammadkashan00/pocketscout/releases). To build a release APK yourself: `npx expo prebuild -p android`, then `cd android && ./gradlew assembleRelease`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
 
 To test without a Seeker, install a mobile wallet such as Solflare or Phantom, or the Solana Mobile *Fake Wallet*, on any Android device or emulator.
 

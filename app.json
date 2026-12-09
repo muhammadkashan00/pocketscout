@@ -11,7 +11,24 @@
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
       "package": "com.muhammadkashan.pocketscout",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "pocketscout-proxy.vercel.app",
+              "pathPrefix": "/token"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "experiments": {
       "reactCompiler": true,
