@@ -108,16 +108,16 @@ export function assess(r) {
 
   if (r.liquidityUsd === null) add('warn', 'No liquidity data: this token may not be tradable.', SRC.token, 20)
   else if (r.liquidityUsd < 10_000)
-    add('bad', `Very thin liquidity (${usd(r.liquidityUsd)}): a small sell moves the price a lot.`, SRC.token, 25)
+    add('bad', `Very thin liquidity (${usd(r.liquidityUsd)}): a small sell moves the price a lot.`, SRC.token, 35)
   else if (r.liquidityUsd < 50_000)
-    add('warn', `Low liquidity (${usd(r.liquidityUsd)}): expect high slippage.`, SRC.token, 12)
+    add('warn', `Low liquidity (${usd(r.liquidityUsd)}): expect high slippage.`, SRC.token, 20)
   else add('good', `Healthy liquidity of ${usd(r.liquidityUsd)} across pools.`, SRC.token)
 
   const p = r.topPool
   if (p?.ageHours != null) {
     if (p.ageHours < 24)
-      add('bad', `Main pool is only ${age(p.ageHours)} old: most rug pulls happen in the first day.`, SRC.pool, 15)
-    else if (p.ageHours < 24 * 7) add('warn', `Main pool is ${age(p.ageHours)} old: still young.`, SRC.pool, 7)
+      add('bad', `Main pool is only ${age(p.ageHours)} old: most rug pulls happen in the first day.`, SRC.pool, 30)
+    else if (p.ageHours < 24 * 7) add('warn', `Main pool is ${age(p.ageHours)} old: still young.`, SRC.pool, 12)
     else add('good', `Main pool has been trading for ${age(p.ageHours)}.`, SRC.pool)
   }
 
@@ -155,7 +155,7 @@ export function assess(r) {
     add('warn', `Low CoinGecko trust score (${s.gtScore.toFixed(0)}/100).`, SRC.info, 10)
 
   score = Math.max(0, Math.min(100, Math.round(score)))
-  const level = score >= 70 ? 'low' : score >= 40 ? 'caution' : 'high'
+  const level = score >= 75 ? 'low' : score >= 40 ? 'caution' : 'high'
   const order = { bad: 0, warn: 1, good: 2 }
   reasons.sort((a, b) => order[a.kind] - order[b.kind])
   return { score, level, reasons }
