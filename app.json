@@ -2,13 +2,13 @@
   "expo": {
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0B1220",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
-      "package": "com.anonymous.pocketscout",
+      "package": "com.muhammadkashan.pocketscout",
       "predictiveBackGestureEnabled": false
     },
     "experiments": {
@@ -19,7 +19,7 @@
     "ios": {
       "icon": "./assets/expo.icon"
     },
-    "name": "Pocketscout",
+    "name": "PocketScout",
     "orientation": "portrait",
     "plugins": [
       [
@@ -41,7 +41,23 @@
         }
       ],
       "expo-status-bar",
-      "expo-font"
+      "expo-font",
+      "expo-background-task",
+      "expo-web-browser",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "PocketScout uses the camera to scan token QR codes.",
+          "recordAudioAndroid": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#208AEF"
+        }
+      ]
     ],
     "scheme": "pocketscout",
     "slug": "pocketscout",
@@ -49,6 +65,9 @@
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
+    },
+    "extra": {
+      "proxyUrl": "https://pocketscout-proxy.vercel.app"
     }
   }
 }

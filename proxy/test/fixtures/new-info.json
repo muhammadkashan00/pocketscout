@@ -1,0 +1,45 @@
+{
+  "data": {
+    "id": "solana_4QyDP95MG17Rpfr9nudLQtwiMMHzYh9QKgVbvxETpump",
+    "type": "token",
+    "attributes": {
+      "address": "4QyDP95MG17Rpfr9nudLQtwiMMHzYh9QKgVbvxETpump",
+      "name": "Myron Mask Guy",
+      "symbol": "$MASK",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/uc4pqujnd99h9ibjtln6f4bva7hk",
+      "image": {
+        "thumb": "https://assets.geckoterminal.com/9074ph9fn57qr8x9fli6c0s7zcwx",
+        "small": "https://assets.geckoterminal.com/8y0fshg4khrq8qcegopprm4ngnxg",
+        "large": "https://assets.geckoterminal.com/uc4pqujnd99h9ibjtln6f4bva7hk"
+      },
+      "banner_image_url": null,
+      "coingecko_coin_id": null,
+      "websites": [],
+      "discord_url": null,
+      "farcaster_url": null,
+      "zora_url": null,
+      "telegram_handle": null,
+      "twitter_handle": null,
+      "description": "If we take profit or we might literally mog you to death",
+      "gt_score": null,
+      "gt_score_details": { "pool": 0.0, "transaction": 0.0, "creation": 0.0, "info": 0.0, "holders": 0.0 },
+      "gt_verified": false,
+      "categories": ["Pump Fun"],
+      "gt_category_ids": ["pump-fun"],
+      "holders": { "count": null, "distribution_percentage": null, "last_updated": null },
+      "mint_authority": "no",
+      "freeze_authority": "no",
+      "is_honeypot": "unknown",
+      "is_nsfw": false,
+      "developer_address": "B1MHC1hLvi9SFoK8BKcUVniH7g9gkYd53obmbetxwwSD",
+      "developer_holding_percentage": "0.0",
+      "launchpad_details": {
+        "graduation_percentage": 1.09,
+        "completed": false,
+        "completed_at": null,
+        "migrated_destination_pool_address": null
+      }
+    }
+  }
+}

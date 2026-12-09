@@ -1,63 +1,83 @@
-# pocketscout
+# PocketScout: scan before you buy
 
-This is an [Expo](https://expo.dev) development-client app template for Solana Mobile wallets. It uses
-[@solana/kit](https://www.solanakit.com/) and [@wallet-ui/react-native-kit](https://wallet-ui.dev/) to connect to a
-mobile wallet, read account state, and run example wallet actions.
+**A native Android app for Solana Seeker that tells you, in plain words, whether a token is safe to buy, using live CoinGecko onchain data.**
 
-## Technologies
+Built for the **Long Tail hackathon (CoinGecko API × Superteam), Seeker Mobile Apps track**.
 
-- [@solana/kit](https://www.solanakit.com/)
-- [@wallet-ui/react-native-kit](https://wallet-ui.dev/)
-- [Expo](https://expo.dev)
-- [HeroUI Native](https://heroui.com/docs/native)
-- [Uniwind](https://uniwind.dev/) (Tailwind CSS for React Native)
+Most people buy a Solana token straight from a link or a QR code someone shared in a chat. PocketScout sits in that moment. Point the phone camera at the QR code, or paste a link. In about two seconds you get a 0–100 safety score with the reasons behind it: liquidity, holder concentration, mint and freeze authority, pool age and buy/sell pressure. Every number links back to the CoinGecko endpoint it came from. You can then:
 
-## Included wallet flows
+- watch the token and get a **push notification** when its price crosses your levels, even with the app closed;
+- **sign and save the verdict onchain** through Mobile Wallet Adapter, which writes a timestamped Memo transaction anyone can verify;
+- jump to Jupiter to swap, or share the report.
 
-- Connect and disconnect a mobile wallet.
-- Read the connected account balance and recent activity for the selected cluster.
-- Show the connected wallet's primary `.skr` domain and a "Seeker verified" badge when it holds a Seeker Genesis Token.
-- Sign a message with the connected account.
-- Sign a memo transaction.
-- Sign a Solana Sign-In payload.
-- Sign and submit a memo transaction after checking the connected account can pay the transaction fee.
+| Scan | Report | Watchlist | Wallet |
+| --- | --- | --- | --- |
+| ![scan](docs/screenshots/scan.png) | ![report](docs/screenshots/report.png) | ![watchlist](docs/screenshots/watchlist.png) | ![wallet](docs/screenshots/wallet.png) |
 
-## Get started
+## Why it only makes sense on a phone
 
-1. Install dependencies.
+- **Camera:** it reads `solana:` pay QR codes and pump.fun, Jupiter, Birdeye, DexScreener, Solscan and GeckoTerminal links, so you scan the token where you see it.
+- **Push notifications:** price alerts arrive in the background, about every 15 minutes, through `expo-background-task`. Tapping one opens a fresh report on that token before you act.
+- **Mobile Wallet Adapter:** connecting and signing go through the wallet already on your Seeker.
+- **Seeker-aware:** the Wallet tab shows your `.skr` domain and a "Seeker verified" badge for holders of the Seeker Genesis Token.
 
-   ```bash
-   npm install
-   ```
+## How the CoinGecko API is used
 
-2. Build and run the Android development client.
+All CoinGecko calls go through a small proxy (`/proxy`, Vercel serverless functions), so **no API key ships inside the APK**.
 
-   ```bash
-   npm run android
-   ```
+| App feature | CoinGecko endpoint |
+| --- | --- |
+| Price, FDV, market cap, liquidity, 24h volume, top pools (age, buys/sells, price change) | `GET /onchain/networks/solana/tokens/{address}?include=top_pools` |
+| Mint/freeze authority, honeypot flag, holder count and top-10 share, developer holding, trust score | `GET /onchain/networks/solana/tokens/{address}/info` |
+| Watchlist prices and background price alerts | `GET /onchain/simple/networks/solana/token_price/{addresses}` |
+| "Trending on Solana" list on the home screen | `GET /onchain/networks/solana/trending_pools` |
 
-This template depends on native modules and `expo-dev-client`, so use a development build instead of Expo Go.
+The risk engine is in [`proxy/lib/report.js`](proxy/lib/report.js). It is deterministic and has unit tests. Each finding carries the endpoint its number came from, and the app shows that source under every reason. Nothing is generated or guessed. CoinGecko is credited on every screen that shows its data.
 
-You can start developing by editing the files inside the `src` directory. Expo Router routes live in `src/app`, and
-feature code lives in `src/features`.
+## How Solana is used
 
-## Wallet and network notes
+- **Mobile Wallet Adapter** connect and sign flow, using the official `solana-mobile` *expo-kit-wallet* template with `@solana/kit` and `@wallet-ui/react-native-kit`.
+- **Onchain verdicts:** "Sign & save verdict onchain" builds a Memo Program transaction, for example `PocketScout v1 | mint <address> | caution risk | score 57/100 | <timestamp>`. The connected wallet signs and sends it, and the app links to the transaction in the explorer. It works on devnet (the default) and mainnet.
+- **Solana onchain data:** every report is about a Solana SPL token mint, read from CoinGecko's Solana onchain data.
+- **Seeker features:** `.skr` domain lookup and Seeker Genesis Token verification.
 
-- Devnet and Testnet have default RPC URLs. Localhost and Mainnet are disabled until you add an RPC URL in
-  Settings > Cluster.
-- The `.skr` domain and Seeker Genesis Token lookups always read from mainnet through the public
-  `https://api.mainnet-beta.solana.com` RPC, whichever cluster is selected.
-- The app asks the selected mobile wallet to approve connection, message signing, sign-in, transaction signing, and
-  transaction submission requests.
-- The sign-and-send demo creates a Memo Program transaction with the text entered in the app. It checks the wallet
-  balance for the estimated fee before submitting.
+## Run it
 
-## Learn more
+### 1. Proxy (holds the CoinGecko key)
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+cd proxy
+cp .env.example .env        # put your CoinGecko key in COINGECKO_API_KEY
+npm test                    # risk-engine unit tests
+npx vercel deploy --prod    # then add COINGECKO_API_KEY (and COINGECKO_PLAN) in the Vercel project settings
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Solana documentation](https://solana.com/docs): Learn how to build on Solana.
-- [Solana Kit documentation](https://www.solanakit.com/): Learn how to use the JavaScript SDK for Solana.
-- [Uniwind documentation](https://uniwind.dev/): Learn how to style your app with Tailwind CSS.
-- [Wallet UI documentation](https://wallet-ui.dev/): Learn how to build wallet-enabled Solana apps on web and mobile.
+`COINGECKO_PLAN=pro` uses `pro-api.coingecko.com`, for the hackathon Analyst key and other paid keys. `demo` uses `api.coingecko.com`, for free Demo keys.
+
+### 2. App
+
+```bash
+npm install
+# set expo.extra.proxyUrl in app.json to your proxy URL
+npm run android             # development build on a device or emulator
+```
+
+To build a release APK: `npx expo prebuild -p android`, then `cd android && ./gradlew assembleRelease`. The APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+
+To test without a Seeker, install a mobile wallet such as Solflare or Phantom, or the Solana Mobile *Fake Wallet*, on any Android device or emulator.
+
+## Built during the hackathon
+
+Everything in this repo was built during Long Tail (December 2026). It started from the official `npx solana-mobile@latest create` *expo-kit-wallet* template. The Scan, Report, Watchlist and alert features, and the whole proxy and risk engine, are new.
+
+## Tech
+
+Expo SDK 58, React Native 0.88, Expo Router, Uniwind (Tailwind), HeroUI Native, `@solana/kit`, Mobile Wallet Adapter, `expo-camera`, `expo-notifications`, `expo-background-task`, MMKV, and Node serverless functions on Vercel.
+
+## Disclaimer
+
+PocketScout summarises public onchain data. It is not financial advice.
+
+## License
+
+Apache-2.0 (inherited from the Solana Mobile template). See [LICENSE](LICENSE).

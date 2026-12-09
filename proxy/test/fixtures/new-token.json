@@ -1,0 +1,80 @@
+{
+  "data": {
+    "id": "solana_4QyDP95MG17Rpfr9nudLQtwiMMHzYh9QKgVbvxETpump",
+    "type": "token",
+    "attributes": {
+      "address": "4QyDP95MG17Rpfr9nudLQtwiMMHzYh9QKgVbvxETpump",
+      "name": "Myron Mask Guy",
+      "symbol": "$MASK",
+      "decimals": 6,
+      "image_url": "https://assets.geckoterminal.com/uc4pqujnd99h9ibjtln6f4bva7hk",
+      "coingecko_coin_id": null,
+      "total_supply": "2000000000000000.0",
+      "normalized_total_supply": "2000000000.0",
+      "price_usd": "0.000001559256025",
+      "fdv_usd": "3118.5120502583",
+      "total_reserve_in_usd": null,
+      "volume_usd": { "h24": null },
+      "market_cap_usd": null,
+      "launchpad_details": {
+        "graduation_percentage": 0.87,
+        "completed": false,
+        "completed_at": null,
+        "migrated_destination_pool_address": null
+      }
+    },
+    "relationships": {
+      "top_pools": { "data": [{ "id": "solana_Hzo78HaC7yGZ7UEaStHFf132aQwEirZcBt5pKdpPCVPa", "type": "pool" }] }
+    }
+  },
+  "included": [
+    {
+      "id": "solana_Hzo78HaC7yGZ7UEaStHFf132aQwEirZcBt5pKdpPCVPa",
+      "type": "pool",
+      "attributes": {
+        "base_token_price_usd": "0.00000155925602512914010275647384752246238436111398725242625283944332",
+        "base_token_price_native_currency": "0.0000000292099866421262",
+        "quote_token_price_usd": "59.512627205754676124478630497536049812582676868",
+        "quote_token_price_native_currency": "1.0",
+        "base_token_price_quote_token": "0.00000002920998664",
+        "quote_token_price_base_token": "34234866.7341674",
+        "address": "Hzo78HaC7yGZ7UEaStHFf132aQwEirZcBt5pKdpPCVPa",
+        "name": "$MASK / SOL",
+        "pool_created_at": "2026-12-09T05:53:21Z",
+        "token_price_usd": "0.00000155925602512914010275647384752246238436111398725242625283944332",
+        "fdv_usd": "3118.51205",
+        "market_cap_usd": null,
+        "price_change_percentage": {
+          "m5": "-6.55",
+          "m15": "-6.55",
+          "m30": "-6.55",
+          "h1": "-6.55",
+          "h6": "-6.55",
+          "h24": "-6.55"
+        },
+        "transactions": {
+          "m5": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 },
+          "m15": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 },
+          "m30": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 },
+          "h1": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 },
+          "h6": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 },
+          "h24": { "buys": 27, "sells": 18, "buyers": 3, "sellers": 3, "unique_traders": 3 }
+        },
+        "volume_usd": {
+          "m5": "134.4042445637",
+          "m15": "134.4042445637",
+          "m30": "134.4042445637",
+          "h1": "134.4042445637",
+          "h6": "134.4042445637",
+          "h24": "134.4042445637"
+        },
+        "reserve_in_usd": "1366.6692"
+      },
+      "relationships": {
+        "base_token": { "data": { "id": "solana_4QyDP95MG17Rpfr9nudLQtwiMMHzYh9QKgVbvxETpump", "type": "token" } },
+        "quote_token": { "data": { "id": "solana_So11111111111111111111111111111111111111112", "type": "token" } },
+        "dex": { "data": { "id": "pump-fun", "type": "dex" } }
+      }
+    }
+  ]
+}
