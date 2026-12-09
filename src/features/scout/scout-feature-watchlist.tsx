@@ -81,7 +81,7 @@ function WatchRow({ item, live }: { item: WatchItem; live?: { usd: number; chang
           <View className="flex-1">
             <Text className="font-semibold text-neutral-900 dark:text-white">{item.symbol ?? item.name}</Text>
             <Text className="text-xs text-neutral-500">
-              Alert ↑ {formatUsd(item.alertAbove)} · ↓ {formatUsd(item.alertBelow)}
+              Above {formatUsd(item.alertAbove)} · Below {formatUsd(item.alertBelow)}
             </Text>
           </View>
           <View className="items-end">
@@ -92,12 +92,14 @@ function WatchRow({ item, live }: { item: WatchItem; live?: { usd: number; chang
       </Pressable>
       {editing ? (
         <View className="gap-2">
+          <Text className="text-xs text-neutral-500">Notify me when price goes above ($)</Text>
           <Input
             keyboardType="decimal-pad"
             onChangeText={setAbove}
             placeholder="Alert when price goes above ($)"
             value={above}
           />
+          <Text className="text-xs text-neutral-500">Notify me when price drops below ($)</Text>
           <Input
             keyboardType="decimal-pad"
             onChangeText={setBelow}

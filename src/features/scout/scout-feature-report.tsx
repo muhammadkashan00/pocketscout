@@ -75,7 +75,10 @@ function ReportHeader({ r }: { r: TokenReport }) {
       <TokenAvatar size={56} symbol={r.symbol} uri={r.imageUrl} />
       <View className="flex-1 gap-1">
         <Text className="text-2xl font-bold text-neutral-900 dark:text-white" numberOfLines={1}>
-          {r.name ?? 'Unknown token'} {r.symbol ? <Text className="text-neutral-500">· {r.symbol}</Text> : null}
+          {r.name ?? 'Unknown token'}{' '}
+          {r.symbol && r.symbol.toLowerCase() !== r.name?.toLowerCase() ? (
+            <Text className="text-neutral-500">· {r.symbol}</Text>
+          ) : null}
         </Text>
         <View className="flex-row items-center gap-3">
           <Text className="text-xl font-semibold text-neutral-900 dark:text-white">{formatUsd(r.priceUsd)}</Text>

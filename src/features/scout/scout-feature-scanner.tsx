@@ -21,9 +21,13 @@ export function ScoutFeatureScanner() {
         <Ionicons color="#fff" name="camera" size={56} />
         <Text className="text-center text-lg text-white">PocketScout needs the camera to read token QR codes.</Text>
         <Button onPress={() => void requestPermission()}>Allow camera</Button>
-        <Button variant="ghost" onPress={() => router.back()}>
-          Cancel
-        </Button>
+        <Pressable
+          accessibilityRole="button"
+          className="rounded-full bg-white/20 px-6 py-3"
+          onPress={() => router.back()}
+        >
+          <Text className="font-semibold text-white">Cancel</Text>
+        </Pressable>
       </View>
     )
   }

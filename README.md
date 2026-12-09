@@ -10,9 +10,9 @@ Most people buy a Solana token straight from a link or a QR code someone shared 
 - **sign and save the verdict onchain** through Mobile Wallet Adapter, which writes a timestamped Memo transaction anyone can verify;
 - jump to Jupiter to swap, or share the report.
 
-| Scan | Report | Watchlist | Wallet |
+| Scan | Report | Watchlist | Act on it |
 | --- | --- | --- | --- |
-| ![scan](docs/screenshots/scan.png) | ![report](docs/screenshots/report.png) | ![watchlist](docs/screenshots/watchlist.png) | ![wallet](docs/screenshots/wallet.png) |
+| ![scan](docs/screenshots/scan.png) | ![report](docs/screenshots/report.png) | ![watchlist](docs/screenshots/watchlist.png) | ![actions](docs/screenshots/report2.png) |
 
 ## Why it only makes sense on a phone
 
