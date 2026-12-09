@@ -1,0 +1,6 @@
+version: 2
+secret:
+  # Recorded public CoinGecko API responses used by the proxy unit tests.
+  # Long price decimals under "*_token_*" keys trip the generic high-entropy detector; there are no credentials here.
+  ignored_paths:
+    - proxy/test/fixtures/**
