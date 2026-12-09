@@ -2,6 +2,8 @@
 
 **A native Android app for Solana Seeker that tells you, in plain words, whether a token is safe to buy, using live CoinGecko onchain data.**
 
+**Demo video (1:47):** [pocketscout-demo.mp4](https://github.com/muhammadkashan00/pocketscout/releases/download/v0.1.1/pocketscout-demo.mp4) · **APK:** [Releases](https://github.com/muhammadkashan00/pocketscout/releases/latest)
+
 Built for the **Long Tail hackathon (CoinGecko API × Superteam), Seeker Mobile Apps track**.
 
 Most people buy a Solana token straight from a link or a QR code someone shared in a chat. PocketScout sits in that moment. Point the phone camera at the QR code, or paste a link. In about two seconds you get a 0–100 safety score with the reasons behind it: liquidity, holder concentration, mint and freeze authority, pool age and buy/sell pressure. Every number links back to the CoinGecko endpoint it came from. You can then:
